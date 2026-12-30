@@ -1,2 +1,11 @@
 # Local planning notes, never committed
 /notes/
+
+# Devenv
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+.direnv/
+
+# Linked from the pinned Blood release by devenv
+/.agents/skills/blood
