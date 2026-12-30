@@ -1,15 +1,41 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
 let
   blood = pkgs.callPackage ./nix/blood.nix { };
+
+  # Emil Kowalski's design skills that suit a server-rendered site and load on their own.
+  # To update: `devenv update emil-skills`.
+  emilSkills = [
+    "apple-design"
+    "break-ui"
+    "emil-design-eng"
+    "fix-layout-shift"
+    "improve-animations"
+    "mobile-native"
+    "ui-research"
+  ];
 in
 {
   packages = [ blood ];
 
-  # Blood's own agent skill, from the same release as the compiler.
-  files.".agents/skills/blood".source = "${blood}/libexec/blood/share/skill";
+  files = {
+    # Blood's own agent skill, from the same release as the compiler.
+    ".agents/skills/blood".source = "${blood}/libexec/blood/share/skill";
+  }
+  // lib.genAttrs' emilSkills (name: {
+    name = ".agents/skills/emil/${name}";
+    value.source = "${inputs.emil-skills}/skills/${name}";
+  });
 
   enterTest = ''
     blood --version
     test -f .agents/skills/blood/SKILL.md
+    for skill in ${toString emilSkills}; do
+      test -f ".agents/skills/emil/$skill/SKILL.md"
+    done
   '';
 }

@@ -17,6 +17,22 @@
         "type": "github"
       }
     },
+    "emil-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798327949,
+        "narHash": "sha256-wwI2Vj4vN7mpsE7R67dHyMjGRtdeEvBWMsO8sV3ZgVg=",
+        "owner": "emilkowalski",
+        "repo": "skills",
+        "rev": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emilkowalski",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "inputs": {
         "nixpkgs-src": "nixpkgs-src"
@@ -56,6 +72,7 @@
     "root": {
       "inputs": {
         "devenv": "devenv",
+        "emil-skills": "emil-skills",
         "nixpkgs": "nixpkgs"
       }
     }

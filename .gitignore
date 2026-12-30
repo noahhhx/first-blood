@@ -7,5 +7,6 @@ devenv.local.nix
 devenv.local.yaml
 .direnv/
 
-# Linked from the pinned Blood release by devenv
+# Linked from pinned sources by devenv
 /.agents/skills/blood
+/.agents/skills/emil

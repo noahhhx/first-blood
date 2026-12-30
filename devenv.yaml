@@ -1,3 +1,6 @@
 inputs:
   nixpkgs:
     url: github:cachix/devenv-nixpkgs/rolling
+  emil-skills:
+    url: github:emilkowalski/skills
+    flake: false
