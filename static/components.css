@@ -1,0 +1,138 @@
+/* Reusable pieces. Live examples: static/design.html. Values come from tokens.css. */
+
+/* Layout */
+.page { max-width: calc(var(--size-page) + 2 * var(--space-5)); margin-inline: auto; padding-inline: var(--space-5); }
+.section { padding-block: var(--space-8); }
+.section > h2 { margin-bottom: var(--space-6); text-align: center; }
+.band { background: var(--color-bg-sunken); }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-7); align-items: center; }
+.stack { display: grid; gap: var(--space-4); }
+.scroll { overflow-x: auto; }
+
+/* Text */
+.muted { color: var(--color-text-muted); }
+.warning { color: var(--color-text-warning); }
+.attention { color: var(--color-text-attention); }
+.num { font-variant-numeric: lining-nums tabular-nums; }
+.figure { font-size: var(--text-figure); line-height: var(--leading-tight); font-variant-numeric: lining-nums tabular-nums; }
+
+/* Night scene: one per page, holds the h1 */
+.scene {
+  position: relative;
+  height: var(--size-scene);
+  overflow: hidden;
+  background: linear-gradient(var(--color-sky-top), var(--color-sky-horizon) 78%);
+  text-align: center;
+}
+.scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene-title { position: relative; padding: var(--space-7) var(--space-4) 0; }
+.scene-title h1 { font-size: var(--text-hero); }
+.scene-title p { margin-top: var(--space-4); font-size: var(--text-lg); }
+.scene-moon { fill: var(--color-scene-moon); }
+.scene-roofs { fill: var(--color-scene-shadow); }
+.scene-window { fill: var(--color-scene-window); }
+.scene-ground { fill: var(--color-bg); }
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-control);
+  padding: var(--space-2) var(--space-5);
+  border: var(--border-line) solid var(--color-action);
+  border-radius: var(--radius-control);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--duration-press) var(--ease-out), background-color var(--duration-hover) ease;
+}
+.button:active { transform: scale(0.97); }
+.button-quiet { background: transparent; border-color: var(--color-line-control); color: var(--color-text); }
+.button:disabled { opacity: 0.5; cursor: not-allowed; }
+@media (hover: hover) and (pointer: fine) {
+  .button:hover:not(:disabled) { background: var(--color-action-hover); }
+  .button-quiet:hover:not(:disabled) { background: var(--color-bg-raised); }
+}
+
+/* Form fields */
+.field { display: grid; gap: var(--space-1); }
+.field label { font-weight: var(--weight-strong); }
+.field input:not([type="range"]), .field select, .field textarea {
+  width: 100%;
+  min-height: var(--size-control);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-line) solid var(--color-line-control);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-sunken);
+}
+.field [aria-invalid="true"] { border-color: var(--color-text-warning); }
+.field small { color: var(--color-text-muted); }
+.field .warning { color: var(--color-text-warning); }
+
+/* Notice */
+.notice { padding: var(--space-4) var(--space-5); background: var(--color-bg-raised); }
+
+/* Table */
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: var(--space-3) var(--space-4) var(--space-3) 0; border-bottom: var(--border-line) solid var(--color-line); text-align: left; white-space: nowrap; }
+.table th { color: var(--color-text-muted); font-size: var(--text-sm); }
+.table .num { text-align: right; }
+.table tr > :last-child { padding-right: 0; }
+
+/* House list */
+.houses li { display: grid; grid-template-columns: 1fr auto; gap: var(--space-1) var(--space-5); align-items: baseline; padding-block: var(--space-5); border-top: var(--border-line) solid var(--color-line); }
+.houses .price { font-size: var(--text-xl); }
+.houses li > :nth-child(even) { text-align: right; }
+
+/* Timeline: li.done, li[aria-current="step"], or neither for steps to come */
+.vein { max-width: var(--size-prose); margin-inline: auto; }
+.vein li { position: relative; padding: 0 0 var(--space-5) var(--space-7); color: var(--color-text-muted); }
+.vein li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc((var(--size-drop) - var(--border-vein)) / 2);
+  width: var(--border-vein);
+  background: var(--color-progress-todo);
+}
+.vein li::after {
+  content: "";
+  position: absolute;
+  top: var(--space-1);
+  left: 0;
+  width: var(--size-drop);
+  height: var(--size-drop);
+  border: var(--border-focus) solid var(--color-progress-todo);
+  border-radius: 0 50% 50% 50%;
+  background: var(--color-bg);
+  rotate: 45deg;
+}
+.vein .done, .vein [aria-current="step"] { color: var(--color-text); }
+.vein .done::before { background: var(--color-progress); }
+.vein .done::after, .vein [aria-current="step"]::after { background: var(--color-progress); border-color: var(--color-progress); }
+.vein [aria-current="step"]::after { scale: 1.6; top: var(--space-3); }
+.vein b { display: block; font-size: var(--text-lg); line-height: var(--leading-tight); }
+.vein [aria-current="step"] b { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: var(--weight-display); }
+
+@media (min-width: 48rem) {
+  .vein { max-width: none; }
+  .vein li:nth-child(odd) { padding: 0 calc(50% + var(--space-6)) var(--space-5) 0; text-align: right; }
+  .vein li:nth-child(even) { padding: 0 0 var(--space-5) calc(50% + var(--space-6)); }
+  .vein li + li { margin-top: calc(-1 * var(--space-5)); }
+  .vein li::before { left: calc(50% - var(--border-vein) / 2); }
+  .vein li::after { left: calc(50% - var(--size-drop) / 2); }
+}
+
+/* Activity log */
+.log { width: 100%; max-width: var(--size-prose); margin-inline: auto; }
+.log li { display: flex; justify-content: space-between; gap: var(--space-5); padding-block: var(--space-2); }
+.log time { color: var(--color-text-muted); white-space: nowrap; }
+
+/* Balance chart */
+.chart { display: block; width: 100%; height: var(--size-chart); }
+.chart-fill { fill: var(--color-chart-fill); }
+.chart-compare { fill: none; stroke: var(--color-chart-compare); stroke-width: 1.5; stroke-dasharray: 3 5; vector-effect: non-scaling-stroke; }

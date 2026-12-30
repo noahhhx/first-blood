@@ -20,7 +20,10 @@ let
   ];
 in
 {
-  packages = [ blood ];
+  packages = [
+    blood
+    pkgs.python3 # scripts/check_design.py
+  ];
 
   files = {
     # Blood's own agent skill, from the same release as the compiler.
@@ -33,6 +36,8 @@ in
 
   enterTest = ''
     blood --version
+    python3 scripts/test_check_design.py
+    python3 scripts/check_design.py
     test -f .agents/skills/blood/SKILL.md
     for skill in ${toString emilSkills}; do
       test -f ".agents/skills/emil/$skill/SKILL.md"

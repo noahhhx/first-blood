@@ -10,3 +10,6 @@ devenv.local.yaml
 # Linked from pinned sources by devenv
 /.agents/skills/blood
 /.agents/skills/emil
+
+# Python
+__pycache__/

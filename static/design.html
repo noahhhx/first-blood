@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>First Blood design reference</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<style>
+.tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: var(--space-5); }
+.tokens li { overflow-wrap: anywhere; }
+.swatch { height: var(--space-8); border: var(--border-line) solid var(--color-line-control); }
+.bar { height: var(--space-4); max-width: 100%; background: var(--color-progress); }
+.sample { overflow: hidden; white-space: nowrap; line-height: var(--leading-tight); }
+#tokens h3 { margin-block: var(--space-7) var(--space-5); }
+</style>
+</head>
+<body>
+<header class="scene">
+  <svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle class="scene-moon" cx="1255" cy="270" r="84"/>
+    <path class="scene-roofs" d="M0 640V470h60v-34h26v34h34l70-62 70 62h22V430h24v40h40v-58l74-66 74 66v-60h26v82h46l60-54 60 54h30V392h24v24l26-24 86 78h34v-96l90-80 90 80v-52h30v110h50l64-58 64 58h26v-46h24v46h48l78-70 78 70v-54h26v54h76v170z"/>
+    <path class="scene-window" d="M905 440h22v34h-22zM932 440h22v34h-22z"/>
+    <path class="scene-ground" d="M0 640v-46q360-34 720 0t720 0v46z"/>
+  </svg>
+  <div class="scene-title"><h1>The Design</h1><p>Every token and component, drawn from the live stylesheets.</p></div>
+</header>
+<main>
+<section class="section page"><h2>Timeline</h2>
+  <ol class="vein">
+    <li class="done"><b>Mortgage offer</b>Expires 14 June 2027</li>
+    <li aria-current="step"><b>Survey</b>Friday 8 January, £650</li>
+    <li><b>Searches and enquiries</b>With the conveyancer</li>
+    <li><b>Exchange contracts</b>Binding from here</li>
+  </ol>
+</section>
+<section class="section page"><h2>House list</h2>
+  <ul class="houses">
+    <li><h3>14 Larkspur Row</h3><span class="price num">£385,000</span><small class="muted">Freehold, EPC C. Offer accepted</small><small class="muted num">£47,099 cash needed</small></li>
+    <li><h3>7 Quarry Bank</h3><span class="price num">£465,000</span><small class="warning">Over £450,000: the Lifetime ISA loses £2,000</small><small class="muted num">£61,099 cash needed</small></li>
+  </ul>
+</section>
+<section class="section page"><h2>Table</h2>
+  <div class="scroll"><table class="table">
+    <thead><tr><th>Cost</th><th>Status</th><th class="num">Amount</th></tr></thead>
+    <tbody><tr><td>Deposit</td><td>Ready</td><td class="num">£38,500</td></tr>
+    <tr><td>Stamp duty</td><td>Due after completion</td><td class="num">£4,250</td></tr>
+    <tr><td>Survey</td><td class="attention">Due 8 January</td><td class="num">£650</td></tr></tbody>
+  </table></div>
+</section>
+<section class="band"><div class="section page split">
+  <div class="stack"><h2>Figure and chart</h2><p class="figure">£1,954</p><p>a month at 4.49% throughout</p></div>
+  <div><svg class="chart" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="Example balance falling to zero, with and without overpayments"><path class="chart-fill" d="M0 4Q150 25 243 100H0z"/><path class="chart-compare" d="M0 4Q190 25 300 100"/></svg>
+  <label>Overpay each month<input type="range" min="0" max="600" value="200"></label></div>
+</div></section>
+<section class="section page"><h2>Form</h2>
+  <form class="split">
+    <div class="field"><label for="address">Address</label><input id="address" value="9 Weir Cottages"><small>As written on the listing</small></div>
+    <div class="field"><label for="price">Asking price</label><input id="price" value="abc" aria-invalid="true" aria-describedby="price-error"><small class="warning" id="price-error">Enter the price in pounds, such as 349950</small></div>
+    <div class="field"><label for="tenure">Tenure</label><select id="tenure"><option>Freehold</option><option>Leasehold</option></select></div>
+    <div><button class="button" type="button">Save house</button> <button class="button button-quiet" type="button">Cancel</button> <button class="button" type="button" disabled>Saving</button></div>
+  </form>
+</section>
+<section class="section page"><h2>Notice and log</h2>
+  <div class="stack"><p class="notice"><b class="attention">Survey on Friday.</b> The surveyor needs access from 10:00.</p>
+  <p class="notice"><b class="warning">No stamp duty relief.</b> This house costs more than £500,000.</p>
+  <ul class="log"><li>Agent booked the survey<time>Today, 14:12</time></li><li>You uploaded mortgage-offer.pdf<time>28 December</time></li></ul></div>
+</section>
+<section class="section page" id="tokens"><h2>Tokens</h2><noscript><p>Read tokens.css for the full list.</p></noscript></section>
+</main>
+<script>
+// Lists tokens straight from tokens.css, so this page cannot go stale.
+(async () => {
+  const css = (await (await fetch("tokens.css")).text()).replace(/\/\*[\s\S]*?\*\//g, "");
+  const samples = {
+    color: ["swatch", "background"], space: ["bar", "width"], size: ["bar", "width"],
+    text: ["sample", "font-size"], font: ["sample", "font-family"], weight: ["sample", "font-weight"],
+  };
+  const groups = new Map();
+  for (const [, name, value] of css.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
+    const group = name.split("-")[2];
+    if (group === "palette") continue;
+    if (!groups.has(group)) groups.set(group, []);
+    groups.get(group).push([name, value]);
+  }
+  for (const [group, tokens] of groups) {
+    const title = document.createElement("h3"), list = document.createElement("ul");
+    title.textContent = group;
+    list.className = "tokens";
+    for (const [name, value] of tokens) {
+      const item = document.createElement("li"), detail = document.createElement("small");
+      if (samples[group]) {
+        const sample = document.createElement("div"), [kind, property] = samples[group];
+        sample.className = kind;
+        sample.style.setProperty(property, `var(${name})`);
+        if (kind === "sample") sample.textContent = "£385,000 Row";
+        item.append(sample);
+      }
+      detail.className = "muted";
+      detail.textContent = value;
+      item.append(name, document.createElement("br"), detail);
+      list.append(item);
+    }
+    document.getElementById("tokens").append(title, list);
+  }
+})();
+</script>
+</body>
+</html>

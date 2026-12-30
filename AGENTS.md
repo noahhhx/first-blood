@@ -11,6 +11,13 @@ browser UI to see things, upload files and track progress, but it comes second.
   read without a browser.
 - When agent ergonomics and UI polish conflict, choose agent ergonomics.
 
+## Styling
+
+- Read `DESIGN.md` before writing HTML or CSS. All design values live in
+  `static/tokens.css`; never write raw colours, sizes or fonts anywhere else.
+- Reuse the classes in `static/components.css`. Examples: `static/design.html`.
+- Before calling styling work done, run `python3 scripts/check_design.py`.
+
 ## Working with Blood
 
 - Load the `blood` skill before touching `.blood` files, and don't guess syntax

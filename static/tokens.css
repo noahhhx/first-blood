@@ -1,0 +1,124 @@
+/* Design tokens: the only file that may contain raw design values.
+   Tier 1, --palette-*: raw colours. Never use these outside this file.
+   Tier 2, everything else: named by purpose. Use these everywhere.
+   When to use what: DESIGN.md. Check: python3 scripts/check_design.py */
+
+:root {
+  color-scheme: dark;
+
+  /* Palette (tier 1) */
+  --palette-deep: #1f0307;
+  --palette-night: #38060d;
+  --palette-clot: #560b15;
+  --palette-vein: #8f1522;
+  --palette-dusk: #a11a26;
+  --palette-fresh: #e0313c;
+  --palette-blush: #ff9d98;
+  --palette-ash: #cfa79c;
+  --palette-bone: #f3e4cf;
+  --palette-candle: #ffd27a;
+
+  /* Surfaces */
+  --color-bg: var(--palette-night);
+  --color-bg-sunken: var(--palette-deep);
+  --color-bg-raised: var(--palette-clot);
+
+  /* Text */
+  --color-text: var(--palette-bone);
+  --color-text-muted: var(--palette-ash);
+  --color-text-warning: var(--palette-blush);
+  --color-text-attention: var(--palette-candle);
+
+  /* Lines */
+  --color-line: var(--palette-vein);
+  --color-line-control: var(--palette-ash);
+  --color-focus: var(--palette-candle);
+
+  /* Actions */
+  --color-action: var(--palette-bone);
+  --color-action-hover: var(--palette-candle);
+  --color-on-action: var(--palette-deep);
+
+  /* Progress and charts */
+  --color-progress: var(--palette-fresh);
+  --color-progress-todo: var(--palette-vein);
+  --color-chart-fill: var(--palette-dusk);
+  --color-chart-compare: var(--palette-bone);
+
+  /* Night scene, page header only */
+  --color-sky-top: var(--palette-clot);
+  --color-sky-horizon: var(--palette-dusk);
+  --color-scene-shadow: var(--palette-deep);
+  --color-scene-moon: var(--palette-bone);
+  --color-scene-window: var(--palette-candle);
+
+  /* Contrast pairs the check enforces: text 4.5, large text and graphics 3
+     @contrast --color-text on --color-bg 4.5
+     @contrast --color-text on --color-bg-sunken 4.5
+     @contrast --color-text on --color-bg-raised 4.5
+     @contrast --color-text on --color-sky-top 4.5
+     @contrast --color-text on --color-sky-horizon 4.5
+     @contrast --color-text-muted on --color-bg 4.5
+     @contrast --color-text-muted on --color-bg-sunken 4.5
+     @contrast --color-text-muted on --color-bg-raised 4.5
+     @contrast --color-text-warning on --color-bg 4.5
+     @contrast --color-text-warning on --color-bg-sunken 4.5
+     @contrast --color-text-warning on --color-bg-raised 4.5
+     @contrast --color-text-attention on --color-bg 4.5
+     @contrast --color-text-attention on --color-bg-raised 4.5
+     @contrast --color-on-action on --color-action 4.5
+     @contrast --color-on-action on --color-action-hover 4.5
+     @contrast --color-line-control on --color-bg 3
+     @contrast --color-line-control on --color-bg-sunken 3
+     @contrast --color-focus on --color-bg 3
+     @contrast --color-focus on --color-sky-horizon 3
+     @contrast --color-progress on --color-bg 3
+     @contrast --color-chart-compare on --color-chart-fill 3 */
+
+  /* Type */
+  --font-display: "Grenze Gotisch", serif;
+  --font-body: "Grenze", Georgia, serif;
+  --weight-display: 500;
+  --weight-body: 400;
+  --weight-strong: 600;
+  --text-sm: 1.125rem;
+  --text-md: 1.25rem;
+  --text-lg: 1.5rem;
+  --text-xl: 2rem;
+  --text-2xl: clamp(2rem, 5vw, 2.625rem);
+  --text-3xl: 3.5rem;
+  --text-figure: clamp(3.5rem, 8vw, 4.75rem);
+  --text-hero: clamp(4.5rem, 13vw, 11rem);
+  --leading-tight: 1;
+  --leading-body: 1.45;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Sizes */
+  --size-page: 63.25rem;
+  --size-prose: 40rem;
+  --size-control: 3rem;
+  --size-drop: 1.25rem;
+  --size-chart: 15rem;
+  --size-scene: clamp(30rem, 82vh, 40rem);
+
+  /* Shape */
+  --radius-control: 2px;
+  --border-line: 1px;
+  --border-focus: 3px;
+  --border-vein: 4px;
+
+  /* Motion */
+  --duration-press: 160ms;
+  --duration-hover: 150ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
