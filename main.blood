@@ -1,0 +1,53 @@
+namespace first_blood
+
+const DEFAULT_PORT: u16 = 8080
+
+/// `PORT` as a port number: unset means 8080, anything but 1 to 65535 is refused.
+pub fn parse_port(raw: Option<str>) -> u16 fails { std.Malformed } {
+    let .Some(text) = raw else { return DEFAULT_PORT }
+    let n: u64 = try {
+        std.num.parse_u64(text)?
+    } catch {
+        std.Overflow { .. } | std.Malformed { .. } => fail std.Malformed { at: 0 },
+    }
+    if n == 0 || n > 65535 { fail std.Malformed { at: 0 } }
+    n.to_u16()
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio } {
+    let port: u16 = try {
+        parse_port(std.sys.Env.var("PORT"))?
+    } catch {
+        std.Malformed { .. } => {
+            std.sys.Stdio.eprintln("first-blood: PORT must be a number from 1 to 65535")
+            return 2
+        },
+    }
+    try {
+        provide { std.sys.Host, App.Site } { serve(port)? }
+        0
+    } catch {
+        std.sys.IoError { .. } => {
+            std.sys.Stdio.eprintln("first-blood: cannot listen on 127.0.0.1:${port}")
+            1
+        },
+        http.RouteConflict.Duplicate { .. }
+        | http.RouteConflict.AmbiguousParam { .. }
+        | http.RouteConflict.AmbiguousAffix { .. }
+        | http.RouteConflict.DuplicateRouteId { .. }
+        | http.RouteConflict.InvalidPattern { .. }
+        | http.RouteConflict.BacktrackLimitExceeded { .. } => {
+            std.sys.Stdio.eprintln("first-blood: the route table is invalid")
+            1
+        },
+    }
+}
+
+priv fn serve(port: u16) needs { http.App, std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Signals, std.sys.Stdio } fails { std.sys.IoError, http.RouteConflict } {
+    let listener = http.listen(port)?
+    defer { std.sys.Net.close(move listener) ?? () }
+    let signals = std.sys.Signals.open([.Int, .Term])?
+    defer signals.close() ?? ()
+    std.sys.Stdio.eprintln("http://127.0.0.1:${port}/")
+    http.serve_on_signals(listener, signals, http.ServeOptions {}, { _ => .Continue })?
+}

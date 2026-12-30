@@ -13,3 +13,7 @@ devenv.local.yaml
 
 # Python
 __pycache__/
+
+# Blood
+.blood/
+/first_blood

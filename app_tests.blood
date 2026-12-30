@@ -1,0 +1,79 @@
+namespace first_blood
+
+priv fn get(target: str) -> http.Response needs { http.App } {
+    http.call(.Get, target)
+}
+
+priv fn body_of(res: http.Response) -> str {
+    std.text.from_utf8_slice(res.body.as_bytes()) ?? "<invalid utf-8>"
+}
+
+test "the landing page lists every step" {
+    provide { std.sys.Host, App.Site } {
+        let res = get("/")
+        assert res.status == 200
+        assert res.content_type == "text/html; charset=utf-8"
+        let page = body_of(res)
+        assert page.contains("<h1>First Blood</h1>")
+        assert page.contains("href=\"/steps.json\"")
+        for s in steps() { assert page.contains(">${s.title}</b>") }
+    }
+}
+
+test "/steps.json decodes to the same steps" {
+    provide { std.sys.Host, App.Site } {
+        let res = get("/steps.json")
+        assert res.status == 200
+        assert res.content_type == "application/json"
+        let got: Vec<Step> = std.json.decode(body_of(res))?
+        let want = steps()
+        assert got.len() == 12
+        assert got.len() == want.len()
+        for i in 0..want.len() {
+            assert got[i].id == want[i].id
+            assert got[i].title == want[i].title
+            assert got[i].detail == want[i].detail
+        }
+    }
+}
+
+test "static files are served with their type" {
+    provide { std.sys.Host, App.Site } {
+        let res = get("/static/tokens.css")
+        assert res.status == 200
+        assert res.content_type.starts_with("text/css")
+    }
+}
+
+test "unknown paths and wrong methods are refused" {
+    provide { std.sys.Host, App.Site } {
+        assert get("/nope").status == 404
+        assert get("/static/missing.css").status == 404
+        let res = http.call(.Post, "/")
+        assert res.status == 405
+        assert res.header("Allow") is .Some(_)
+    }
+}
+
+test "static paths cannot leave the static directory" {
+    provide { std.sys.Host, App.Site } {
+        for target in ["/static/../package.blood", "/static/%2e%2e/package.blood", "/static/..%2fpackage.blood", "/static/.hidden"] {
+            let res = get(target)
+            assert res.status != 200
+            assert !body_of(res).contains("Package")
+        }
+    }
+}
+
+test "PORT defaults to 8080 and accepts 1 to 65535" {
+    assert parse_port(.None)? == 8080
+    assert parse_port(.Some("3000"))? == 3000
+    assert parse_port(.Some("1"))? == 1
+    assert parse_port(.Some("65535"))? == 65535
+}
+
+test "PORT refuses anything else" {
+    for raw in ["", "0", "65536", "-1", "80a", " 80", "99999999999999999999999"] {
+        assert (try parse_port(.Some(raw.clone()))).is_err()
+    }
+}

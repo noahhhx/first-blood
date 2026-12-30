@@ -1,0 +1,30 @@
+namespace first_blood
+
+/// One stage of buying a home in England. The page and /steps.json both render from `steps()`.
+@derive(std.Json)
+pub struct Step {
+    pub id: str
+    pub title: str
+    pub detail: str
+}
+
+priv fn step(id: str, title: str, detail: str) -> Step {
+    Step { id: id.clone(), title: title.clone(), detail: detail.clone() }
+}
+
+pub fn steps() -> Vec<Step> {
+    [
+        step("budget", "Budget, deposit and credit check", "Work out what you can afford and check your credit file."),
+        step("agreement-in-principle", "Agreement in principle", "A lender says roughly how much it would lend."),
+        step("viewings", "Viewings", "Visit homes and note what each one would cost."),
+        step("offer-accepted", "Offer accepted", "The seller agrees, but neither side is bound yet."),
+        step("conveyancer", "Instruct a conveyancer", "They run identity and source of funds checks."),
+        step("mortgage-offer", "Mortgage application and offer", "Full application, valuation, then an offer that expires."),
+        step("survey", "Survey", "A surveyor inspects the home before you commit."),
+        step("searches", "Searches, enquiries and contract review", "The conveyancer checks the home and the contract."),
+        step("insurance", "Buildings insurance", "Cover must be ready for exchange."),
+        step("exchange", "Exchange contracts", "You pay the deposit and the sale is binding from here."),
+        step("completion", "Completion", "The money moves and you collect the keys."),
+        step("registration", "Stamp duty return and registration", "Usually the conveyancer files the return and registers the home."),
+    ]
+}

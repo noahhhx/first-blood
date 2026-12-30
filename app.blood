@@ -1,0 +1,70 @@
+namespace first_blood
+
+const STATIC_ROOT: str = "static"
+
+/// The HTML page and `/steps.json` render from the same `steps()`.
+layer App.Site: http.App needs { std.sys.Fs } {
+    fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+        b.add(.Get, "/", 0)?
+        b.add(.Get, "/steps.json", 1)?
+        b.add(.Get, "/static/*path", 2)?
+    }
+
+    fn handle(mut req: http.Request) -> http.Response {
+        if http.unmatched_response(req) is .Some(answer) { return answer }
+        match req.route_id {
+            0 => http.Response.html(200, landing_page(steps()))
+            1 => http.Response.json(200, steps())
+            2 => static_file(req)
+            _ => http.Response.status(404)
+        }
+    }
+}
+
+priv fn static_file(req: http.Request) -> http.Response needs { std.sys.Fs } {
+    let .Some(path) = req.param(0) else { return http.Response.status(404) }
+    http.serve_file(std.path.OsPath.from_str(STATIC_ROOT), path, req)
+}
+
+priv fn step_item(s: Step) -> html.Html {
+    html"""
+    <li id="${s.id}"><b>${s.title}</b>${s.detail}</li>
+    """
+}
+
+pub fn landing_page(all: Vec<Step>) -> html.Html {
+    let items: Vec<html.Html> = []
+    for s in all { items.push(step_item(s)) }
+    html"""
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>First Blood</title>
+<meta name="description" content="Tracks a first house purchase and its mortgage.">
+<link rel="stylesheet" href="/static/tokens.css">
+<link rel="stylesheet" href="/static/base.css">
+<link rel="stylesheet" href="/static/components.css">
+<link rel="alternate" type="application/json" href="/steps.json" title="The steps as JSON">
+</head>
+<body>
+<header class="scene">
+  <svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle class="scene-moon" cx="1255" cy="270" r="84"/>
+    <path class="scene-roofs" d="M0 640V470h60v-34h26v34h34l70-62 70 62h22V430h24v40h40v-58l74-66 74 66v-60h26v82h46l60-54 60 54h30V392h24v24l26-24 86 78h34v-96l90-80 90 80v-52h30v110h50l64-58 64 58h26v-46h24v46h48l78-70 78 70v-54h26v54h76v170z"/>
+    <path class="scene-window" d="M905 440h22v34h-22zM932 440h22v34h-22z"/>
+    <path class="scene-ground" d="M0 640v-46q360-34 720 0t720 0v46z"/>
+  </svg>
+  <div class="scene-title"><h1>First Blood</h1><p>Tracks a first house purchase and its mortgage.</p></div>
+</header>
+<main>
+<section class="section page"><h2>Until the keys</h2>
+  <ol class="vein">$items</ol>
+  <p class="muted">The same steps as <a href="/steps.json">JSON</a>.</p>
+</section>
+</main>
+</body>
+</html>
+"""
+}

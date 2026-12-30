@@ -36,6 +36,9 @@ in
 
   enterTest = ''
     blood --version
+    blood check
+    blood lint
+    blood test
     python3 scripts/test_check_design.py
     python3 scripts/check_design.py
     test -f .agents/skills/blood/SKILL.md
